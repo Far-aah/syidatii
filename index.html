@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>syidati </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: whitesmoke;
+        }
+
+        .wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #e94d58;
+            margin: 15px 0;
+            transition: opacity 0.5s;
+        }
+
+        .gif {
+            width: 100%;
+            max-width: 300px;
+            transition: opacity 0.5s;
+        }
+
+        .btn-group {
+            margin-top: 50px;
+            position: relative;
+            height: 40px;
+        }
+
+        button {
+            width: 150px;
+            height: inherit;
+            color: white;
+            font-size: 1.2em;
+            border-radius: 30px;
+            outline: none;
+            cursor: pointer;
+            box-shadow: 0 2px 4px gray;
+            border: 2px solid #e94d58;
+        }
+
+        button.yes-btn {
+            background: #e94d58;
+        }
+
+        button.no-btn {
+            background: #6c757d;
+            position: absolute;
+            top: 10px; 
+            left: 0;
+            transition: all 0.5s;
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #e94d58;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h2 id="question">Nta rajel ?</h2>
+        <!-- GIF de départ -->
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXk0bnl6dGRwbncxbG90MTN5eThrY3FjdzdpM2dlODNkdnJhMng2OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7buirYcmV5nSwIRW/giphy.gif" 
+             class="gif" id="gif" alt="Cute Cats GIF">
+        <div class="btn-group" id="btnGroup">
+            <button class="yes-btn" onclick="showYesGif()">Yes</button>
+            <button class="no-btn" onclick="showNoGif()">No</button>
+        </div>
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        function showYesGif() {
+            const gifElement = document.getElementById('gif');
+            const messageElement = document.getElementById('message');
+            const btnGroup = document.getElementById('btnGroup');
+            const question = document.getElementById('question');
+            
+            gifElement.style.opacity = 0;
+            question.style.opacity = 0;
+
+            setTimeout(() => {
+                // Nouveau GIF pour "Yes"
+                gifElement.src = 'https://media.giphy.com/media/aMvNJI0oTvNrW/giphy.gif';
+                gifElement.style.opacity = 1;
+                messageElement.innerText = 'Slf chwiya l hmd <3';
+                messageElement.style.display = 'block';
+                btnGroup.style.display = 'none';
+                question.style.display = 'none';
+            }, 500);
+        }
+
+        function showNoGif() {
+            const gifElement = document.getElementById('gif');
+            const messageElement = document.getElementById('message');
+            const btnGroup = document.getElementById('btnGroup');
+            const question = document.getElementById('question');
+
+            gifElement.style.opacity = 0;
+            question.style.opacity = 0;
+
+            setTimeout(() => {
+                gifElement.src = 'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWVwbzQyanhnMHY0NHV2dzg3NnNwY3NpY2g0ZGdrY25meWxlYnpndiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VUf5bftDPda6gV1i27/giphy.gif';
+                gifElement.style.opacity = 1;
+                messageElement.innerText = 'trajel shbi';
+                messageElement.style.display = 'block';
+                btnGroup.style.display = 'none';
+                question.style.display = 'none';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
